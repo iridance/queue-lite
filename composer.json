@@ -1,6 +1,6 @@
 {
     "name": "irice/queue-lite",
-    "description": "Lightweight queue library for Yii3 (yiisoft/di, yiisoft/db) with DB (PostgreSQL) and AWS SQS drivers, worker and Symfony console commands.",
+    "description": "Lightweight job queue for Yii3 and PSR-11 apps: database (PostgreSQL, MySQL, MariaDB, SQLite) and AWS SQS drivers with SKIP LOCKED reservations, heartbeat, worker and Symfony Console commands.",
     "type": "library",
     "keywords": [
         "yii3",
@@ -15,6 +15,7 @@
         "mariadb"
     ],
     "license": "MIT",
+    "homepage": "https://github.com/iridance/queue-lite",
     "require": {
         "php": "^8.3",
         "psr/container": "^2.0",
