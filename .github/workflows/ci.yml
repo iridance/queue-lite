@@ -1,0 +1,123 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }} (${{ matrix.deps }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5']
+        deps: [highest]
+        include:
+          - php: '8.3'
+            deps: lowest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: queuetest
+          POSTGRES_PASSWORD: queuetest
+          POSTGRES_DB: queuetest
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U queuetest"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      QUEUE_LITE_PGSQL_DSN: pgsql:host=127.0.0.1;port=5432;dbname=queuetest
+      QUEUE_LITE_PGSQL_USER: queuetest
+      QUEUE_LITE_PGSQL_PASSWORD: queuetest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, pdo_pgsql, pcntl, mbstring
+          coverage: none
+
+      - uses: ramsey/composer-install@v4
+        with:
+          dependency-versions: ${{ matrix.deps }}
+
+      - run: composer validate --strict
+
+      - run: vendor/bin/phpunit
+
+  mysql:
+    name: ${{ matrix.db.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        db:
+          - { name: 'MariaDB 10.11', image: 'mariadb:10.11', health: 'healthcheck.sh --connect --innodb_initialized' }
+          - { name: 'MariaDB 11.4', image: 'mariadb:11.4', health: 'healthcheck.sh --connect --innodb_initialized' }
+          - { name: 'MySQL 8.4', image: 'mysql:8.4', health: 'mysqladmin ping -h 127.0.0.1 -uroot -proot' }
+
+    services:
+      db:
+        image: ${{ matrix.db.image }}
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: queuetest
+          MARIADB_USER: queuetest
+          MARIADB_PASSWORD: queuetest
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: queuetest
+          MYSQL_USER: queuetest
+          MYSQL_PASSWORD: queuetest
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "${{ matrix.db.health }}"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      QUEUE_LITE_MYSQL_DSN: mysql:host=127.0.0.1;port=3306;dbname=queuetest
+      QUEUE_LITE_MYSQL_USER: queuetest
+      QUEUE_LITE_MYSQL_PASSWORD: queuetest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, pdo_sqlite, mbstring
+          coverage: none
+
+      - uses: ramsey/composer-install@v4
+
+      - run: vendor/bin/phpunit --filter DbDriverMysqlTest
+
+  phpstan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - uses: ramsey/composer-install@v4
+
+      - run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress

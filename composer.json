@@ -1,0 +1,80 @@
+{
+    "name": "irice/queue-lite",
+    "description": "Lightweight queue library for Yii3 (yiisoft/di, yiisoft/db) with DB (PostgreSQL) and AWS SQS drivers, worker and Symfony console commands.",
+    "type": "library",
+    "keywords": [
+        "yii3",
+        "yii",
+        "yiisoft",
+        "queue",
+        "worker",
+        "sqs",
+        "postgresql",
+        "jobs",
+        "mysql",
+        "mariadb"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "psr/container": "^2.0",
+        "psr/log": "^3.0",
+        "yiisoft/db": "^1.0 || ^2.0",
+        "symfony/console": "^6.4 || ^7.0"
+    },
+    "require-dev": {
+        "aws/aws-sdk-php": "^3.300",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5",
+        "yiisoft/cache": "^3.2",
+        "yiisoft/db-migration": "^1.0 || ^2.0",
+        "yiisoft/db-mysql": "^2.0",
+        "yiisoft/db-pgsql": "^2.0",
+        "yiisoft/db-sqlite": "^2.0",
+        "yiisoft/di": "^1.2"
+    },
+    "suggest": {
+        "aws/aws-sdk-php": "Required (^3.300) when using the SQS driver (SqsDriver).",
+        "yiisoft/db-migration": "Required (^1.0 || ^2.0) to run the bundled migration migrations/M261219000000CreateQueueTables.php.",
+        "yiisoft/db-pgsql": "PostgreSQL driver for yiisoft/db (used by the DB driver in production).",
+        "yiisoft/db-mysql": "MySQL 8.0+ / MariaDB 10.6+ driver for yiisoft/db (DB driver with FOR UPDATE SKIP LOCKED)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Irice\\QueueLite\\": "src/",
+            "Irice\\QueueLite\\Migration\\": "migrations/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Irice\\QueueLite\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "config-plugin": {
+            "params": "config/params.php",
+            "common": "config/common.php",
+            "console": "config/console.php"
+        },
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "check": [
+            "@analyse",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "support": {
+        "issues": "https://github.com/iridance/queue-lite/issues",
+        "source": "https://github.com/iridance/queue-lite"
+    }
+}
