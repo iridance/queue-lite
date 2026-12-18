@@ -1,6 +1,9 @@
 # queue-lite
 
 [![CI](https://github.com/iridance/queue-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/iridance/queue-lite/actions/workflows/ci.yml)
+[![Latest Stable Version](https://img.shields.io/packagist/v/irice/queue-lite)](https://packagist.org/packages/irice/queue-lite)
+[![PHP](https://img.shields.io/packagist/php-v/irice/queue-lite)](https://packagist.org/packages/irice/queue-lite)
+[![License](https://img.shields.io/packagist/l/irice/queue-lite)](LICENSE)
 
 English | [繁體中文](README.zh-TW.md)
 
@@ -32,16 +35,6 @@ composer require yiisoft/db-pgsql   # or yiisoft/db-mysql, yiisoft/db-sqlite
 
 # only for the SQS driver
 composer require aws/aws-sdk-php
-```
-
-Until the package is on Packagist, add the repository to your application's `composer.json`:
-
-```json
-{
-    "repositories": [
-        { "type": "vcs", "url": "https://github.com/iridance/queue-lite" }
-    ]
-}
 ```
 
 ## Drivers

@@ -1,6 +1,9 @@
 # queue-lite
 
 [![CI](https://github.com/iridance/queue-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/iridance/queue-lite/actions/workflows/ci.yml)
+[![Latest Stable Version](https://img.shields.io/packagist/v/irice/queue-lite)](https://packagist.org/packages/irice/queue-lite)
+[![PHP](https://img.shields.io/packagist/php-v/irice/queue-lite)](https://packagist.org/packages/irice/queue-lite)
+[![License](https://img.shields.io/packagist/l/irice/queue-lite)](LICENSE)
 
 [English](README.md) | 繁體中文
 
@@ -32,16 +35,6 @@ composer require yiisoft/db-pgsql   # 或 yiisoft/db-mysql、yiisoft/db-sqlite
 
 # 只有用 SQS driver 才需要
 composer require aws/aws-sdk-php
-```
-
-發佈到 Packagist 之前，請在應用程式的 `composer.json` 加入 repository：
-
-```json
-{
-    "repositories": [
-        { "type": "vcs", "url": "https://github.com/iridance/queue-lite" }
-    ]
-}
 ```
 
 ## Driver

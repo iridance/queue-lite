@@ -2,6 +2,11 @@
 
 本專案遵循 [Semantic Versioning](https://semver.org/lang/zh-TW/)。公開 API（`src/Contract` 介面、各 driver 與 `Queue`、`Worker` 的公開方法、設定參數）的破壞性變更只會出現在主版號更新。
 
+## [Unreleased]
+
+- 更新 Packagist 上的套件描述，補上 `homepage`。
+- README：移除發佈到 Packagist 之前的 VCS repository 安裝說明，加上 Packagist 版本、PHP 版本與授權徽章。
+
 ## [1.0.0] - 2026-12-19
 
 首次發佈。
@@ -36,4 +41,5 @@
 - PHPStan level 8
 - GitHub Actions CI：PHP 8.3／8.4／8.5、最低與最高相依版本、SQLite、PostgreSQL 16、MariaDB 10.11／11.4、MySQL 8.4
 
+[Unreleased]: https://github.com/iridance/queue-lite/compare/v1.0.0...main
 [1.0.0]: https://github.com/iridance/queue-lite/releases/tag/v1.0.0
